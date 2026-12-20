@@ -4,10 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Bo Smith | Now</title>
     <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; connect-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; script-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:;">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        content="default-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; script-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; base-uri 'self'; form-action 'none';">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -15,33 +17,47 @@
     <div id="nav-placeholder"></div>
 
     <!-- Main Content -->
-    <main class="container">
+    <main class="container page mb-5">
         <!-- Photo and Intro Section -->
-        <div id="intro" class="row align-items-center mb-5">
-            <div class="col-md-4 mb-4 mb-md-0 text-center text-md-start">
-                <img src="https://via.placeholder.com/400" alt="Bo Smith" class="img-fluid rounded shadow-sm">
+        <section id="intro" class="hero row g-4 g-md-5 align-items-center">
+            <div class="col-md-4 d-flex justify-content-center justify-content-md-start">
+                <!-- Swap this div for: <img src="images/bo.jpg" alt="Bo Smith" class="photo-slot"> -->
+                <div class="photo-slot" role="img" aria-label="Photo of Bo Smith (placeholder)">Photo</div>
             </div>
             <div class="col-md-8">
-                <h1 class="display-5 fw-bold text-dark mb-3">Hi, I'm Bo.</h1>
-                <p class="lead text-muted">A cybersecurity professional specializing in application security,
+                <h1 class="hero-name">Hi, I'm Bo.</h1>
+                <p class="hero-lead">A cybersecurity professional specializing in application security,
                     vulnerability management, and automated workflows.</p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="projects.html" class="btn btn-red">See projects</a>
+                    <a href="cv.html" class="btn btn-red-outline">Open CV</a>
+                </div>
+                <p class="hero-contact mb-0">Raleigh, NC. <a href="mailto:absmit27@ncsu.edu">absmit27@ncsu.edu</a></p>
             </div>
-        </div>
+        </section>
 
         <!-- Current Focus Section -->
-        <h2 id="focus" class="h4 mb-4 border-bottom pb-2">What I'm Focused On Right Now</h2>
-        <div class="card shadow-sm border-0 hover-card mb-4">
-            <div class="card-body">
-                <h3 class="h5 card-title text-primary">Active Projects & Learning</h3>
-                <ul class="card-text mb-0">
-                    <li>Migrating custom threat intelligence features (FreshRSS, Shodan, multi-tool dashboard) to a
-                        standalone Python container.</li>
-                    <li>Refining dynamic and static application security testing pipelines using OWASP ZAP and
-                        SonarQube.</li>
-                    <li>Exploring zero-database architectures and dual-admin authorization models.</li>
-                </ul>
+        <section id="focus">
+            <div class="section-head">
+                <h2>What I'm focused on right now</h2>
+                <span>Updated December 2026</span>
             </div>
-        </div>
+
+            <div class="now-item">
+                <h3>Threat intelligence in Python</h3>
+                <p>Migrating custom threat intelligence features (FreshRSS, Shodan, multi-tool dashboard) to a
+                    standalone Python container.</p>
+            </div>
+            <div class="now-item">
+                <h3>Application security testing</h3>
+                <p>Refining dynamic and static application security testing pipelines using OWASP ZAP and
+                    SonarQube.</p>
+            </div>
+            <div class="now-item">
+                <h3>Zero-database design</h3>
+                <p>Exploring zero-database architectures and dual-admin authorization models.</p>
+            </div>
+        </section>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"

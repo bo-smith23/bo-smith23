@@ -4,9 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Bo Smith | Resume</title>
     <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; connect-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; script-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:;">
+        content="default-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; script-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; base-uri 'self'; form-action 'none';">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
     <link rel="stylesheet" href="style.css">
@@ -15,48 +16,166 @@
 <body>
     <div id="nav-placeholder"></div>
 
-    <main class="container">
-        <h1 class="mb-4">Resume</h1>
+    <main class="container page mb-5">
+        <h1 class="page-title mb-4">Resume</h1>
 
-        <h2 id="education" class="h4 mt-4 border-bottom pb-2 pt-3">Education</h2>
-        <div class="card shadow-sm border-0 mb-4 hover-card">
-            <div class="card-body">
-                <h3 class="h5 mb-2">North Carolina State University</h3>
-                <p class="text-muted mb-0"><strong>Key Coursework:</strong> Numerical Analysis, Floating-Point
-                    Arithmetic, Technical Communication</p>
-            </div>
-        </div>
-
-        <h2 id="experience" class="h4 mt-4 border-bottom pb-2 pt-3">Experience</h2>
-        <div class="card shadow-sm border-0 mb-4 hover-card">
-            <div class="card-body">
-                <h3 class="h5">Cybersecurity Professional</h3>
-                <ul class="mb-0">
-                    <li>Conduct application security testing utilizing OWASP ZAP (DAST) and SonarQube (SAST).</li>
-                    <li>Triage alerts using Microsoft Defender and Varonis, and automate security workflows with Power
-                        Automate.</li>
-                    <li>Administer biweekly phishing awareness campaigns and monthly penetration testing remediation.
-                    </li>
+        <section id="education" class="r-row">
+            <h2>Education</h2>
+            <div class="r-entry">
+                <div class="r-head">
+                    <span class="r-title">North Carolina State University</span>
+                    <span class="r-date">Anticipated May 2027</span>
+                </div>
+                <div class="r-sub">B.S. Computer Science, Cybersecurity Concentration. Minor in Mathematics.</div>
+                <ul class="r-list">
+                    <li><strong class="text-white">GPA:</strong> 4.000</li>
+                    <li>Member of the University Honors Program</li>
+                    <li><strong class="text-white">Dean's List:</strong> Fall 2023; Spring 2024; Fall 2024; Spring
+                        2025; Fall 2025; Spring 2026; Fall 2026</li>
+                    <li><strong class="text-white">Relevant coursework:</strong> Concepts and Facilities of Operating
+                        Systems for Computer Scientists, Data Structures and Algorithms, Enterprise Security
+                        Architecture, Automata, Cybersecurity Practicum, Network Security, Computer Security, Software
+                        Security</li>
                 </ul>
             </div>
-        </div>
+        </section>
 
-        <h2 id="skills" class="h4 mt-4 border-bottom pb-2 pt-3">Skills</h2>
-        <div class="mb-4">
-            <span class="badge rounded-pill bg-secondary skill-badge">Python</span>
-            <span class="badge rounded-pill bg-secondary skill-badge">Docker & Compose</span>
-            <span class="badge rounded-pill bg-secondary skill-badge">OpenCTI</span>
-            <span class="badge rounded-pill bg-secondary skill-badge">OWASP ZAP</span>
-            <span class="badge rounded-pill bg-secondary skill-badge">SonarQube</span>
-            <span class="badge rounded-pill bg-secondary skill-badge">Power Automate</span>
-            <span class="badge rounded-pill bg-secondary skill-badge">LaTeX</span>
-        </div>
+        <section id="experience" class="r-row">
+            <h2>Work experience</h2>
+            <div>
+                <div class="r-entry">
+                    <div class="r-head">
+                        <span class="r-title">North Carolina Electric Cooperatives</span>
+                        <span class="r-date">Summer 2026, Fall 2026</span>
+                    </div>
+                    <div class="r-sub">Cybersecurity Intern, Raleigh, NC</div>
+                    <ul class="r-list">
+                        <li>Established internal SAST/DAST testing pipelines with SonarQube and OWASP ZAP, remediating
+                            monthly penetration test findings, triaging Defender and Varonis alerts, and streamlining
+                            response processes via Power Automate.</li>
+                        <li>Administered biweekly phishing awareness campaigns.</li>
+                    </ul>
+                </div>
+                <div class="r-entry">
+                    <div class="r-head">
+                        <span class="r-title">International Farming</span>
+                        <span class="r-date">Summer 2025</span>
+                    </div>
+                    <ul class="r-list">
+                        <li>Maintained the FarmAdvisor platform, a web application and Excel add-in, using GraphQL,
+                            Angular, TypeScript, and CSS to deliver data-driven tools for agricultural management.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
 
-        <h2 id="extracurriculars" class="h4 mt-4 border-bottom pb-2 pt-3">Extracurriculars</h2>
-        <ul class="mb-5">
-            <li>NCSU App Development Club</li>
-            <li>Theta Tau Rho Engineering Fraternity</li>
-        </ul>
+        <section id="projects" class="r-row">
+            <h2>Projects</h2>
+            <div>
+                <div class="r-entry">
+                    <div class="r-head">
+                        <span class="r-title">Central Intelligence &amp; Threat Exchange Platform</span>
+                        <span class="r-date">Fall 2026</span>
+                    </div>
+                    <ul class="r-list">
+                        <li>Architected and deployed an OpenCTI platform on Docker, engineering custom Python
+                            connectors to ingest STIX 2.1 threat feeds and automate indicator synchronization across
+                            runZero.</li>
+                        <li>Created a custom dual-authorization system to check requests before pushing threat
+                            intelligence information downstream to cybersecurity tools.</li>
+                    </ul>
+                </div>
+                <div class="r-entry">
+                    <div class="r-title">SAST/DAST Security Testing</div>
+                    <ul class="r-list">
+                        <li>Established internal SAST and DAST vulnerability scanning workflows using SonarQube and
+                            OWASP ZAP, reducing application risk exposure and standardizing secure coding best
+                            practices across internal software projects.</li>
+                    </ul>
+                </div>
+                <div class="r-entry">
+                    <div class="r-title">Online Retail Website</div>
+                    <ul class="r-list">
+                        <li>Designed and deployed an online retail website with a customer feedback page using
+                            Angular, TypeScript, and CSS.</li>
+                    </ul>
+                </div>
+                <div class="r-entry">
+                    <div class="r-title">Data and Analytics GPU Web Design</div>
+                    <ul class="r-list">
+                        <li>Created interactive graphical interpretations of Covid-19 infection and mortality rates
+                            using Python and JavaScript.</li>
+                    </ul>
+                </div>
+                <p class="mt-4 mb-0"><a href="projects.html">See the projects page for diagrams and more detail</a></p>
+            </div>
+        </section>
+
+        <section id="skills" class="r-row">
+            <h2>Skills</h2>
+            <div>
+                <div class="r-entry">
+                    <div class="r-title mb-2">Languages &amp; CI/CD</div>
+                    <span class="chip">ARM64</span>
+                    <span class="chip">Java</span>
+                    <span class="chip">Jenkins</span>
+                    <span class="chip">Python</span>
+                    <span class="chip">JavaScript</span>
+                    <span class="chip">HTML</span>
+                    <span class="chip">C</span>
+                    <span class="chip">Angular</span>
+                    <span class="chip">TypeScript</span>
+                    <span class="chip">CSS</span>
+                    <span class="chip">GraphQL</span>
+                    <span class="chip">Linux CLI</span>
+                    <span class="chip">LaTeX</span>
+                </div>
+                <div class="r-entry">
+                    <div class="r-title mb-2">Tools</div>
+                    <span class="chip">Microsoft Excel</span>
+                    <span class="chip">Wireshark</span>
+                    <span class="chip">Docker</span>
+                    <span class="chip">OpenCTI</span>
+                    <span class="chip">MySQL</span>
+                    <span class="chip">Cisco Packet Tracer</span>
+                    <span class="chip">Postman</span>
+                    <span class="chip">ZAP</span>
+                    <span class="chip">SonarQube</span>
+                    <span class="chip">Threat Dragon</span>
+                    <span class="chip">Power Automate</span>
+                    <span class="chip">Ghidra</span>
+                    <span class="chip">Microsoft Azure</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="training" class="r-row">
+            <h2>Training</h2>
+            <div class="r-entry">
+                <div class="r-head">
+                    <span class="r-title">OWASP Juice Shop: Web Application Security</span>
+                    <span class="r-date">January 2026</span>
+                </div>
+                <div class="r-sub">NC State University</div>
+                <p class="mt-2 mb-0">Vulnerability testing in a web application environment; introduction to
+                    cross-site scripting, SQL injection, HTTPS network tools, and mitigation techniques.</p>
+            </div>
+        </section>
+
+        <section id="leadership" class="r-row">
+            <h2>Leadership</h2>
+            <div>
+                <div class="r-entry">
+                    <div class="r-title">Theta Tau Rho</div>
+                    <div class="r-sub">Professional Development Chair, Professional Engineering Fraternity at NC State
+                    </div>
+                </div>
+                <div class="r-entry">
+                    <div class="r-title">App Development Club</div>
+                    <div class="r-sub">Member, iOS Team, NC State</div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"

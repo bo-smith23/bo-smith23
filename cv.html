@@ -4,9 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Bo Smith | Curriculum Vitae</title>
     <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; connect-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; script-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:;">
+        content="default-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; script-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; base-uri 'self'; form-action 'none';">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
     <link rel="stylesheet" href="style.css">
@@ -17,76 +18,195 @@
     <!-- The Nav Bar will be injected right here -->
     <div id="nav-placeholder"></div>
 
+    <!-- Insert this CV Document structure in place of the former simple CV main block -->
     <main class="container mb-5">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h1 class="mb-0">Curriculum Vitae</h1>
-            <!-- Optional: Link this to a PDF version of your CV hosted in your GitHub repo -->
-            <a href="#" class="btn btn-outline-primary">Download PDF</a>
+
+        <!-- Print Button -->
+        <div class="text-end mb-3 btn-print-cv">
+            <button id="print-btn" type="button" class="btn btn-outline-dark">Print / Save as PDF</button>
         </div>
 
-        <div class="card shadow-sm border-0 mb-4 p-4">
+        <!-- 2-Column CV Document -->
+        <div class="cv-document border border-dark-subtle overflow-hidden">
+            <div class="row g-0">
 
-            <!-- Education Section -->
-            <h2 id="education" class="h4 border-bottom pb-2 text-primary">Academic Background</h2>
-            <div class="mb-4">
-                <div class="d-flex justify-content-between align-items-baseline">
-                    <h3 class="h5 mb-1">North Carolina State University</h3>
-                    <span class="text-muted">Expected Graduation: [Year]</span>
-                </div>
-                <p class="mb-1"><strong>Degree:</strong> [Your Major / Degree Name]</p>
-                <p class="text-muted mb-2"><strong>Relevant Coursework:</strong> Numerical Analysis, Floating-Point
-                    Arithmetic, Technical Communication, Cybersecurity Principles.</p>
-            </div>
-
-            <!-- Professional Experience Section -->
-            <h2 id="experience" class="h4 border-bottom pb-2 text-primary mt-4">Professional Experience</h2>
-            <div class="mb-4">
-                <div class="d-flex justify-content-between align-items-baseline">
-                    <h3 class="h5 mb-1">Cybersecurity Professional</h3>
-                    <span class="text-muted">[Start Date] – Present</span>
-                </div>
-                <ul class="mt-2">
-                    <li>Execute dynamic and static application security testing utilizing OWASP ZAP (DAST) and SonarQube
-                        (SAST).</li>
-                    <li>Triage security alerts through Microsoft Defender and Varonis, escalating critical
-                        vulnerabilities.</li>
-                    <li>Engineer and maintain automated security workflows using Power Automate to streamline
-                        remediation processes.</li>
-                    <li>Administer biweekly phishing awareness campaigns to improve organizational security posture.
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Technical Proficiencies Section -->
-            <h2 id="proficiencies" class="h4 border-bottom pb-2 text-primary mt-4">Technical Proficiencies</h2>
-            <div class="mb-4">
-                <div class="row">
-                    <div class="col-md-6">
-                        <p class="mb-1"><strong>Languages:</strong> Python, LaTeX, [Others...]</p>
-                        <p class="mb-1"><strong>Security Tools:</strong> OWASP ZAP, SonarQube, Microsoft Defender,
-                            Varonis</p>
+                <!-- Left Red Sidebar -->
+                <div class="col-md-4 cv-sidebar">
+                    <!-- User Image/Placeholder -->
+                    <div
+                        class="cv-photo-placeholder mx-auto mx-md-0 d-flex align-items-center justify-content-center text-muted">
+                        <span>Photo</span>
                     </div>
-                    <div class="col-md-6">
-                        <p class="mb-1"><strong>Infrastructure & Platforms:</strong> Docker, Docker Compose, OpenCTI,
-                            Power Automate</p>
-                        <p class="mb-1"><strong>Protocols & Frameworks:</strong> STIX 2.1, RESTful APIs, GraphQL</p>
+
+                    <h3>Contact</h3>
+                    <p class="mb-2"><span class="fw-bold">Location:</span> Raleigh, NC</p>
+                    <p class="mb-2"><span class="fw-bold">Email:</span> <a href="mailto:absmit27@ncsu.edu"
+                            class="cv-contact-link">absmit27@ncsu.edu</a></p>
+                    <p class="mb-2"><span class="fw-bold">GitHub:</span> <a href="https://github.com/DeepFriedSleet"
+                            target="_blank" rel="noopener noreferrer" class="cv-contact-link">bo-smith23</a></p>
+
+                    <h3 id="education">Education</h3>
+                    <div class="mb-3">
+                        <div class="fw-bold">North Carolina State University</div>
+                        <div class="small">Anticipated Graduation: May 2027</div>
+                        <div class="cv-work-subtitle text-white-50">B.S. Computer Science, Cybersecurity
+                            Concentration</div>
+                        <div class="cv-work-subtitle text-white-50">Minor: Mathematics</div>
+                        <div class="small mt-2">GPA: 4.000</div>
+                        <div class="small">University Honors Program</div>
+                        <div class="small">Dean's List: Fall 2023 – Fall 2026 (7 semesters)</div>
+                    </div>
+
+                    <h3>Leadership & Involvement</h3>
+                    <div class="mb-3">
+                        <div class="fw-bold">Theta Tau Rho</div>
+                        <div class="small">Professional Engineering Fraternity</div>
+                        <div class="small">Professional Development Chair</div>
+                    </div>
+                    <div>
+                        <div class="fw-bold">App Development Club</div>
+                        <div class="small">NC State</div>
+                        <div class="small">Member, iOS Team</div>
+                    </div>
+
+                    <h3 id="proficiencies">Skills</h3>
+                    <div>
+                        <div class="fw-bold">Languages & CI/CD</div>
+                        <div class="small">ARM64</div>
+                        <div class="small">Java</div>
+                        <div class="small">Jenkins</div>
+                        <div class="small">Python</div>
+                        <div class="small">JavaScript</div>
+                        <div class="small">HTML</div>
+                        <div class="small">C</div>
+                        <div class="small">Angular</div>
+                        <div class="small">TypeScript</div>
+                        <div class="small">CSS</div>
+                        <div class="small">GraphQL</div>
+                        <div class="small">Linux CLI</div>
+                        <div class="small">LaTeX</div>
+                        <div class="fw-bold mt-3">Tools</div>
+                        <div class="small">Microsoft Excel</div>
+                        <div class="small">Wireshark</div>
+                        <div class="small">Docker</div>
+                        <div class="small">OpenCTI</div>
+                        <div class="small">MySQL</div>
+                        <div class="small">Cisco Packet Tracer</div>
+                        <div class="small">Postman</div>
+                        <div class="small">ZAP</div>
+                        <div class="small">SonarQube</div>
+                        <div class="small">Threat Dragon</div>
+                        <div class="small">Power Automate</div>
+                        <div class="small">Ghidra</div>
+                        <div class="small">Microsoft Azure</div>
+                    </div>
+
+                    <h3>Training</h3>
+                    <div>
+                        <div class="fw-bold">OWASP Juice Shop: Web Application Security</div>
+                        <div class="small">NC State University, January 2026</div>
+                        <div class="small mt-1">Vulnerability testing in a web application environment; introduction to
+                            cross-site scripting, SQL injection, HTTPS network tools, and mitigation techniques.</div>
                     </div>
                 </div>
+
+                <!-- Right Dark Main Content -->
+                <div class="col-md-8 cv-main-content">
+                    <h1 class="cv-name">Bo Smith</h1>
+
+                    <h2 class="cv-main-section-title">Summary Statement</h2>
+                    <p class="text-secondary small" style="line-height: 1.6;">
+                        Security-minded computer professional specializing in application security, threat assessment,
+                        and automated vulnerability scanning. Strong focus on deploying and securing containerized
+                        intelligence environments and integrating robust mitigation policies across academic and
+                        professional operations.
+                    </p>
+
+                    <h2 class="cv-main-section-title" id="experience">Work Experience</h2>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between">
+                            <span class="cv-work-title">North Carolina Electric Cooperatives</span>
+                            <span class="small text-white-50">Summer 2026, Fall 2026</span>
+                        </div>
+                        <div class="cv-work-subtitle">Cybersecurity Intern</div>
+                        <div class="cv-work-subtitle">Raleigh, NC</div>
+                        <ul class="cv-list">
+                            <li>Established internal SAST and DAST testing pipelines with SonarQube and OWASP ZAP.</li>
+                            <li>Remediated monthly penetration test findings and triaged Microsoft Defender and Varonis
+                                alerts.</li>
+                            <li>Streamlined response processes with Power Automate.</li>
+                            <li>Administered biweekly phishing awareness campaigns.</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between">
+                            <span class="cv-work-title">International Farming</span>
+                            <span class="small text-white-50">Summer 2025</span>
+                        </div>
+                        <ul class="cv-list">
+                            <li>Maintained the FarmAdvisor platform, a web application and Excel add-in, using
+                                GraphQL, Angular, TypeScript, and CSS to deliver data-driven tools for agricultural
+                                management.</li>
+                        </ul>
+                    </div>
+
+                    <h2 class="cv-main-section-title" id="projects">Technical Projects</h2>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between">
+                            <span class="cv-work-title text-white">Central Intelligence & Threat Exchange
+                                Platform</span>
+                            <span class="small text-white-50">Fall 2026</span>
+                        </div>
+                        <ul class="cv-list">
+                            <li>Architected and deployed an OpenCTI platform on Docker, engineering custom Python
+                                connectors to ingest STIX 2.1 threat feeds and automate indicator synchronization across
+                                runZero.</li>
+                            <li>Created a custom dual-authorization system to check requests before pushing threat
+                                intelligence information downstream to cybersecurity tools.</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between">
+                            <span class="cv-work-title text-white">SAST/DAST Security Testing</span>
+                        </div>
+                        <ul class="cv-list">
+                            <li>Established internal SAST and DAST vulnerability scanning workflows using SonarQube and
+                                OWASP ZAP, reducing application risk exposure and standardizing secure coding best
+                                practices across internal software projects.</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between">
+                            <span class="cv-work-title text-white">Online Retail Website</span>
+                        </div>
+                        <ul class="cv-list">
+                            <li>Designed and deployed an online retail website with a customer feedback page using
+                                Angular, TypeScript, and CSS.</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between">
+                            <span class="cv-work-title text-white">Data and Analytics GPU Web Design</span>
+                        </div>
+                        <ul class="cv-list">
+                            <li>Created interactive graphical interpretations of Covid-19 infection and mortality rates
+                                using Python and JavaScript.</li>
+                        </ul>
+                    </div>
+
+                    <h2 class="cv-main-section-title" id="coursework">Relevant Coursework</h2>
+                    <p class="text-secondary small" style="line-height: 1.6;">
+                        Concepts and Facilities of Operating Systems for Computer Scientists, Data Structures and
+                        Algorithms, Enterprise Security Architecture, Automata, Cybersecurity Practicum, Network
+                        Security, Computer Security, Software Security
+                    </p>
+                </div>
+
             </div>
-
-            <!-- Technical Projects Section -->
-            <h2 id="projects" class="h4 border-bottom pb-2 text-primary mt-4">Selected Technical Projects</h2>
-            <div class="mb-2">
-                <h3 class="h6 fw-bold mb-1">OpenCTI Threat Intelligence System</h3>
-                <p class="mb-2">Deployed a centralized containerized threat intelligence platform. Developed custom
-                    Python middleware and utilized STIX 2.1 schemas to map campus assets and automate security
-                    notifications across runZero, CrowdStrike, and Palo Alto Networks.</p>
-
-                <h3 class="h6 fw-bold mb-1 mt-3">Zero-Knowledge Password Manager</h3>
-                <p class="mb-2">Architected a zero-knowledge password management system focusing on client-side
-                    decryption, ensuring all secrets remain fully encrypted at rest within the database.</p>
-            </div>
-
         </div>
     </main>
 
@@ -96,6 +216,8 @@
 
     <script src="components/nav-bar.js"
         integrity="sha384-YlW19Vl3GNNm5I05+LI8PpikGAQ8kFBlibveEa+ptxB4jbgH6uLZhcq8aa4slsOv"
+        crossorigin="anonymous"></script>
+<script src="components/print-button.js" integrity="sha384-zHZPoeHD6vaZbaRPy9swZnXIQ7wLeaLMTkguuKAF/WyGZ0UVI4qW8pjKRla/l8wl"
         crossorigin="anonymous"></script>
 </body>
 

@@ -1,38 +1,64 @@
 /* style.css */
+
+/* ---------- Site tokens (taken from the CV page) ---------- */
+:root {
+    --page: #161616;
+    --panel: #111;
+    --line: #2b2b2b;
+    --red-deep: #A82424;
+    --red: #E24A4A;
+    --text: #f1f1f1;
+    --text-soft: #e0e0e0;
+    --muted: #a8a8a8;
+}
+
 body {
-    background-color: #f8f9fa;
+    background-color: var(--page);
+    color: var(--text-soft);
+    font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
 }
 
-/* Card hover effect */
-.hover-card {
-    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+a:focus-visible,
+.btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
 }
 
-.hover-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15) !important;
+/* The CV page's print button was dark-on-light; flip it for the dark page */
+.btn-print-cv .btn-outline-dark {
+    --bs-btn-color: var(--text);
+    --bs-btn-border-color: #6c6c6c;
+    --bs-btn-hover-color: #111;
+    --bs-btn-hover-bg: var(--text);
+    --bs-btn-hover-border-color: var(--text);
+    --bs-btn-active-color: #111;
+    --bs-btn-active-bg: var(--text);
+    --bs-btn-active-border-color: var(--text);
 }
 
-/* Custom styling for the skills badges */
-.skill-badge {
-    font-size: 0.9em;
-    font-weight: 500;
-    margin-right: 5px;
-    margin-bottom: 8px;
-    padding: 8px 12px;
-}
-
-/* Project Image Utilities */
-.project-img {
-    min-height: 250px;
-    object-fit: cover;
-}
-
-/* --- Mega Menu Navbar Styles --- */
+/* ---------- Navbar ---------- */
 .mega-nav-wrapper {
     position: relative;
-    background-color: #212529;
-    /* Matches Bootstrap bg-dark */
+    background-color: #0f0f0f !important;
+    border-bottom: 3px solid var(--red-deep);
+    --bs-navbar-color: var(--muted);
+    --bs-navbar-hover-color: #fff;
+    --bs-navbar-active-color: #fff;
+    --bs-navbar-brand-color: var(--red);
+    --bs-navbar-brand-hover-color: #fff;
+}
+
+.mega-nav-wrapper .navbar-brand {
+    font-weight: 800;
+    letter-spacing: -0.2px;
+}
+
+.mega-nav-wrapper .nav-link {
+    font-weight: 600;
+}
+
+.mega-nav-wrapper .nav-link.active {
+    box-shadow: inset 0 -2px 0 var(--red);
 }
 
 .mega-menu-panel {
@@ -40,20 +66,20 @@ body {
     top: 100%;
     left: 0;
     width: 100%;
-    background-color: #212529;
+    background-color: #0f0f0f;
     overflow: hidden;
     max-height: 0;
     opacity: 0;
     visibility: hidden;
     transition: all 0.3s ease-in-out;
     z-index: 1000;
-    border-top: 1px solid #343a40;
+    border-top: 1px solid var(--line);
 }
 
-/* Triggers the expansion when hovering anywhere on the navbar */
-.mega-nav-wrapper:hover .mega-menu-panel {
+/* Opens on hover, and now also when a link inside has keyboard focus */
+.mega-nav-wrapper:hover .mega-menu-panel,
+.mega-nav-wrapper:focus-within .mega-menu-panel {
     max-height: 400px;
-    /* Arbitrary large number to allow content to fit */
     opacity: 1;
     visibility: visible;
     padding-bottom: 30px;
@@ -65,12 +91,12 @@ body {
     font-weight: bold;
     margin-top: 20px;
     margin-bottom: 10px;
-    border-bottom: 1px solid #495057;
+    border-bottom: 1px solid var(--red-deep);
     padding-bottom: 5px;
 }
 
 .mega-menu-panel a {
-    color: #adb5bd;
+    color: var(--muted);
     text-decoration: none;
     display: block;
     padding: 6px 0;
@@ -80,4 +106,475 @@ body {
 
 .mega-menu-panel a:hover {
     color: #fff;
+}
+
+/* ---------- Shared page pieces ---------- */
+.page a:not(.btn) {
+    color: var(--red);
+}
+
+.page a:not(.btn):hover {
+    color: #fff;
+}
+
+.page-title {
+    font-size: clamp(2.25rem, 6vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--red);
+    margin-bottom: 8px;
+}
+
+.page-sub {
+    color: var(--muted);
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+}
+
+.btn-red,
+.btn-red-outline {
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 2px;
+    border: 1.5px solid var(--red-deep);
+}
+
+.btn-red {
+    background: var(--red-deep);
+    color: #fff;
+}
+
+.btn-red:hover {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+}
+
+.btn-red-outline {
+    background: transparent;
+    color: var(--text);
+    border-color: #6c6c6c;
+}
+
+.btn-red-outline:hover {
+    background: var(--text);
+    border-color: var(--text);
+    color: #111;
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    border-bottom: 1.5px solid var(--line);
+    padding-bottom: 8px;
+    margin-bottom: 32px;
+}
+
+.section-head h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #fff;
+    margin: 0;
+}
+
+.section-head span {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* ---------- Home (Now) ---------- */
+.hero {
+    padding: 8px 0 72px;
+}
+
+.photo-slot {
+    width: 100%;
+    max-width: 260px;
+    aspect-ratio: 1;
+    background: #2b2b2b;
+    border: 3px solid #fff;
+    box-shadow: 14px 14px 0 var(--red-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    margin: 0 14px 14px 0;
+}
+
+.hero-name {
+    font-size: clamp(3rem, 9vw, 5.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--red);
+    margin-bottom: 20px;
+}
+
+.hero-lead {
+    font-size: 1.3rem;
+    line-height: 1.5;
+    color: var(--text-soft);
+    max-width: 36rem;
+    margin-bottom: 28px;
+}
+
+.hero-contact {
+    margin-top: 20px;
+    color: var(--muted);
+}
+
+.now-item {
+    border-left: 3px solid var(--red-deep);
+    padding: 2px 0 2px 24px;
+    margin-bottom: 32px;
+    max-width: 46rem;
+}
+
+.now-item h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+}
+
+.now-item p {
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* ---------- Resume ---------- */
+.r-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: 16px 40px;
+    padding: 36px 0;
+    border-top: 1.5px solid var(--line);
+    scroll-margin-top: 16px;
+}
+
+.r-row h2 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--red);
+    margin: 0;
+}
+
+.r-entry + .r-entry {
+    margin-top: 32px;
+}
+
+.r-head {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2px 16px;
+}
+
+.r-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.r-date {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.r-sub {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.r-list {
+    padding-left: 18px;
+    margin: 10px 0 0;
+    max-width: 44rem;
+}
+
+.r-list li {
+    margin-bottom: 8px;
+    line-height: 1.6;
+}
+
+.chip {
+    display: inline-block;
+    border: 1px solid #4a4a4a;
+    border-radius: 2px;
+    padding: 6px 12px;
+    margin: 0 8px 8px 0;
+    font-size: 0.9rem;
+    color: var(--text-soft);
+}
+
+/* ---------- Projects ---------- */
+.project {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 32px 48px;
+    padding: 48px 0;
+    border-top: 1.5px solid var(--line);
+    scroll-margin-top: 16px;
+}
+
+.project-art {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    aspect-ratio: 3 / 2;
+}
+
+.project-art svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.project-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin-bottom: 4px;
+}
+
+.project h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #fff;
+    margin: 0;
+}
+
+.project-when {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.project-org {
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.project-tags {
+    margin: 12px 0 16px;
+}
+
+.project p {
+    line-height: 1.65;
+    max-width: 38rem;
+    margin-bottom: 24px;
+}
+
+/* style.css (Updates for modern 2-column layout) */
+.cv-document {
+    background: #111;
+    color: #f8f9fa;
+    width: 900px;
+    /* This forces the fixed width */
+    max-width: none;
+    /* Overrides any previous max-width settings */
+    margin: 0 auto;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+.cv-sidebar {
+    background: #A82424;
+    /* Intense red matching the style mockup */
+    color: #fff;
+    padding: 40px 30px;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cv-main-content {
+    background: #111;
+    padding: 40px 50px;
+}
+
+/* Sidebar Specifics */
+.cv-photo-placeholder {
+    width: 100%;
+    max-width: 180px;
+    aspect-ratio: 1;
+    background: #2b2b2b;
+    border: 3px solid #fff;
+    margin-bottom: 25px;
+}
+
+.cv-sidebar h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.4);
+    padding-bottom: 5px;
+    margin-top: 35px;
+    margin-bottom: 15px;
+}
+
+.cv-contact-link {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    font-size: 0.95rem;
+    word-break: break-all;
+}
+
+.cv-contact-link:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* Main Content Typography */
+.cv-name {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #E24A4A;
+    /* Highlight red for branding */
+    letter-spacing: -0.5px;
+    margin-bottom: 30px;
+}
+
+.cv-main-section-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #A82424;
+    /* Warm accent header red */
+    letter-spacing: 1.2px;
+    border-bottom: 1.5px solid #2b2b2b;
+    padding-bottom: 5px;
+    margin-top: 40px;
+    margin-bottom: 15px;
+}
+
+/* Timeline & Items */
+.cv-work-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.cv-work-subtitle {
+    font-style: italic;
+    color: #A8A8A8;
+    font-size: 0.95rem;
+}
+
+.cv-list {
+    padding-left: 18px;
+    margin-top: 8px;
+    color: #E0E0E0;
+    font-size: 0.95rem;
+}
+
+.cv-list li {
+    margin-bottom: 8px;
+}
+
+/* Make sure print preserves dark layout when intended, or goes standard */
+@media print {
+    body {
+        background-color: #fff !important;
+    }
+
+    .mega-nav-wrapper,
+    .btn-print-cv {
+        display: none !important;
+    }
+
+    .cv-document {
+        box-shadow: none;
+        max-width: 100%;
+        margin: 0;
+        border: none !important;
+    }
+}
+
+/* Collapse to single column on mobile screens */
+@media (max-width: 768px) {
+    .cv-sidebar {
+        border-right: none;
+        border-bottom: 5px solid #2b2b2b;
+    }
+
+    .cv-main-content {
+        padding: 30px 20px;
+    }
+}
+
+
+/* Print: the new pages go back to dark-on-white */
+@media print {
+    :root {
+        --page: #fff;
+        --panel: #fff;
+        --line: #bbb;
+        --red: #A82424;
+        --text: #111;
+        --text-soft: #222;
+        --muted: #444;
+    }
+
+    body {
+        color: #111;
+    }
+
+    .page-title,
+    .hero-name,
+    .r-row h2 {
+        color: #A82424;
+    }
+
+    .now-item h3,
+    .r-title,
+    .project h2,
+    .section-head h2 {
+        color: #000;
+    }
+
+    .photo-slot {
+        box-shadow: none;
+        border-color: #111;
+    }
+}
+
+@media (max-width: 768px) {
+    .r-row,
+    .project {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .r-row {
+        padding: 28px 0;
+    }
+
+    .project {
+        padding: 36px 0;
+    }
+
+    /* Hover menu doesn't work on touch; the top-level links are enough */
+    .mega-menu-panel {
+        display: none;
+    }
+
+    /* Keep the brand and four links inside a phone-width screen */
+    .mega-nav-wrapper .navbar-brand {
+        margin-right: 1rem !important;
+    }
+
+    .mega-nav-wrapper .nav-item {
+        margin-right: 0.25rem !important;
+    }
+
+    .mega-nav-wrapper .nav-link {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
 }

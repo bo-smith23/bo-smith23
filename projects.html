@@ -4,9 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Bo Smith | Projects</title>
     <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; connect-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; script-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:;">
+        content="default-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; script-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; base-uri 'self'; form-action 'none';">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
     <link rel="stylesheet" href="style.css">
@@ -15,89 +16,217 @@
 <body>
     <div id="nav-placeholder"></div>
 
-    <main class="container">
-        <h1 class="mb-5">Projects</h1>
+    <main class="container page mb-5">
+        <h1 class="page-title">Projects</h1>
+        <p class="page-sub">Security tooling and web applications I've built.</p>
 
-        <!-- Project 1: OpenCTI -->
-        <div id="opencti" class="card shadow-sm border-0 mb-5 hover-card pt-3">
-            <div class="row g-0">
-                <div class="col-md-5">
-                    <!-- Project Screenshot Placeholder -->
-                    <img src="https://via.placeholder.com/600x400"
-                        class="img-fluid rounded-start project-img w-100 h-100" alt="OpenCTI Dashboard">
-                </div>
-                <div class="col-md-7">
-                    <div class="card-body d-flex flex-column h-100 p-4">
-                        <h2 class="h3 card-title text-primary">OpenCTI Threat Intelligence System</h2>
-                        <div class="mb-3">
-                            <span class="badge bg-light text-dark border">Python</span>
-                            <span class="badge bg-light text-dark border">Docker Compose</span>
-                            <span class="badge bg-light text-dark border">STIX 2.1</span>
-                        </div>
-                        <p class="card-text text-muted flex-grow-1">Deployed an OpenCTI platform utilizing Docker
-                            Compose to centralize threat feeds. Developed custom Python middleware and STIX 2.1 asset
-                            relationships to automate notifications across runZero, CrowdStrike, and Palo Alto Networks.
-                        </p>
-                        <div>
-                            <a href="#" class="btn btn-primary">View Architecture</a>
-                        </div>
-                    </div>
-                </div>
+        <!-- Project 1: Threat Exchange Platform -->
+        <article id="threat-exchange" class="project">
+            <!-- Illustrations stand in for screenshots. Replace an <svg> with an <img> when you have one. -->
+            <div class="project-art">
+                <svg viewBox="0 0 360 240" role="img"
+                    aria-label="Threat feeds flow into OpenCTI, pass a dual-authorization check, then go to runZero and other security tools">
+                    <g stroke="#6b6b6b" stroke-width="1.5">
+                        <line x1="38" y1="60" x2="93" y2="108" />
+                        <line x1="38" y1="120" x2="90" y2="120" />
+                        <line x1="38" y1="180" x2="93" y2="132" />
+                    </g>
+                    <g stroke="#E24A4A" stroke-width="1.5">
+                        <line x1="150" y1="120" x2="196" y2="120" />
+                        <line x1="236" y1="120" x2="268" y2="96" />
+                        <line x1="236" y1="120" x2="268" y2="144" />
+                    </g>
+                    <g fill="#111" stroke="#a8a8a8" stroke-width="1.5">
+                        <circle cx="30" cy="60" r="8" />
+                        <circle cx="30" cy="120" r="8" />
+                        <circle cx="30" cy="180" r="8" />
+                    </g>
+                    <circle cx="120" cy="120" r="30" fill="#A82424" stroke="#fff" stroke-width="2" />
+                    <text x="120" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">OpenCTI</text>
+                    <rect x="196" y="94" width="40" height="52" fill="#111" stroke="#f1f1f1" stroke-width="1.5" />
+                    <g fill="#E24A4A">
+                        <circle cx="216" cy="108" r="5" />
+                        <circle cx="216" cy="132" r="5" />
+                    </g>
+                    <g fill="none" stroke="#f1f1f1" stroke-width="1.5">
+                        <rect x="268" y="84" width="84" height="24" />
+                        <rect x="268" y="132" width="84" height="24" />
+                    </g>
+                    <g font-size="10" fill="#f1f1f1" text-anchor="middle">
+                        <text x="310" y="100">runZero</text>
+                        <text x="310" y="148">Security tools</text>
+                    </g>
+                    <g font-size="10" fill="#a8a8a8" text-anchor="middle">
+                        <text x="36" y="218">Threat feeds</text>
+                        <text x="216" y="170">Dual authorization</text>
+                        <text x="310" y="218">Downstream</text>
+                    </g>
+                </svg>
             </div>
-        </div>
-
-        <!-- Project 2: Password Manager -->
-        <div id="password-manager" class="card shadow-sm border-0 mb-5 hover-card pt-3">
-            <div class="row g-0">
-                <div class="col-md-5">
-                    <!-- Project Screenshot Placeholder -->
-                    <img src="https://via.placeholder.com/600x400"
-                        class="img-fluid rounded-start project-img w-100 h-100" alt="Password Manager Flowchart">
+            <div>
+                <div class="project-head">
+                    <h2>Central Intelligence &amp; Threat Exchange Platform</h2>
+                    <span class="project-when">Fall 2026</span>
                 </div>
-                <div class="col-md-7">
-                    <div class="card-body d-flex flex-column h-100 p-4">
-                        <h2 class="h3 card-title text-primary">Zero-Knowledge Password Manager</h2>
-                        <div class="mb-3">
-                            <span class="badge bg-light text-dark border">Cryptography</span>
-                            <span class="badge bg-light text-dark border">Database Design</span>
-                        </div>
-                        <p class="card-text text-muted flex-grow-1">Designed the architectural flow for a password
-                            manager utilizing client-side decryption, ensuring secrets stored in the database remain
-                            encrypted and inaccessible to the server.</p>
-                        <div>
-                            <a href="#" class="btn btn-primary">View Repository</a>
-                        </div>
-                    </div>
+                <div class="project-tags">
+                    <span class="chip">OpenCTI</span>
+                    <span class="chip">Python</span>
+                    <span class="chip">Docker</span>
+                    <span class="chip">STIX 2.1</span>
                 </div>
+                <p>Architected and deployed an OpenCTI platform on Docker, engineering custom Python connectors to
+                    ingest STIX 2.1 threat feeds and automate indicator synchronization across runZero. Created a
+                    custom dual-authorization system to check requests before pushing threat intelligence information
+                    downstream to cybersecurity tools.</p>
             </div>
-        </div>
+        </article>
 
-        <!-- Project 3: HealthHub -->
-        <div id="healthhub" class="card shadow-sm border-0 mb-5 hover-card pt-3">
-            <div class="row g-0">
-                <div class="col-md-5">
-                    <!-- Project Screenshot Placeholder -->
-                    <img src="https://via.placeholder.com/600x400"
-                        class="img-fluid rounded-start project-img w-100 h-100" alt="HealthHub Application">
-                </div>
-                <div class="col-md-7">
-                    <div class="card-body d-flex flex-column h-100 p-4">
-                        <h2 class="h3 card-title text-primary">HealthHub</h2>
-                        <div class="mb-3">
-                            <span class="badge bg-light text-dark border">App Development</span>
-                            <span class="badge bg-light text-dark border">Team Collaboration</span>
-                        </div>
-                        <p class="card-text text-muted flex-grow-1">Collaborative software repository focused on
-                            application development, built alongside the NCSU App Development Club. Focused on secure
-                            data handling and responsive user interfaces.</p>
-                        <div>
-                            <a href="#" class="btn btn-primary">View Repository</a>
-                        </div>
-                    </div>
-                </div>
+        <!-- Project 2: SAST/DAST -->
+        <article id="sast-dast" class="project">
+            <div class="project-art">
+                <svg viewBox="0 0 360 240" role="img"
+                    aria-label="Source code is scanned by SonarQube and the running app by OWASP ZAP; both produce findings">
+                    <g stroke="#E24A4A" stroke-width="1.5">
+                        <line x1="116" y1="58" x2="150" y2="58" />
+                        <line x1="116" y1="182" x2="150" y2="182" />
+                        <line x1="246" y1="58" x2="280" y2="112" />
+                        <line x1="246" y1="182" x2="280" y2="128" />
+                    </g>
+                    <g fill="none" stroke="#f1f1f1" stroke-width="1.5">
+                        <rect x="20" y="40" width="96" height="36" />
+                        <rect x="20" y="164" width="96" height="36" />
+                        <rect x="280" y="100" width="64" height="40" />
+                    </g>
+                    <g fill="#A82424" stroke="#fff" stroke-width="1.5">
+                        <rect x="150" y="40" width="96" height="36" />
+                        <rect x="150" y="164" width="96" height="36" />
+                    </g>
+                    <g font-size="11" fill="#f1f1f1" text-anchor="middle">
+                        <text x="68" y="62">Source code</text>
+                        <text x="68" y="186">Running app</text>
+                        <text x="312" y="124">Findings</text>
+                    </g>
+                    <g text-anchor="middle" fill="#fff">
+                        <text x="198" y="56" font-size="11" font-weight="700">SonarQube</text>
+                        <text x="198" y="69" font-size="9">SAST</text>
+                        <text x="198" y="180" font-size="11" font-weight="700">OWASP ZAP</text>
+                        <text x="198" y="193" font-size="9">DAST</text>
+                    </g>
+                </svg>
             </div>
-        </div>
+            <div>
+                <div class="project-head">
+                    <h2>SAST/DAST Security Testing</h2>
+                </div>
+                <div class="project-tags">
+                    <span class="chip">SonarQube</span>
+                    <span class="chip">OWASP ZAP</span>
+                    <span class="chip">SAST</span>
+                    <span class="chip">DAST</span>
+                </div>
+                <p>Established internal SAST and DAST vulnerability scanning workflows using SonarQube and OWASP ZAP,
+                    reducing application risk exposure and standardizing secure coding best practices across internal
+                    software projects.</p>
+            </div>
+        </article>
 
+        <!-- Project 3: Online Retail Website -->
+        <article id="retail-site" class="project">
+            <div class="project-art">
+                <svg viewBox="0 0 360 240" role="img"
+                    aria-label="Wireframe of an online store with a product grid and a customer feedback form">
+                    <rect x="40" y="20" width="280" height="200" fill="none" stroke="#f1f1f1" stroke-width="1.5" />
+                    <line x1="40" y1="44" x2="320" y2="44" stroke="#f1f1f1" stroke-width="1.5" />
+                    <g fill="#6b6b6b">
+                        <circle cx="52" cy="32" r="3" />
+                        <circle cx="62" cy="32" r="3" />
+                        <circle cx="72" cy="32" r="3" />
+                    </g>
+                    <g fill="none" stroke="#4a4a4a" stroke-width="1">
+                        <rect x="56" y="56" width="76" height="70" />
+                        <rect x="142" y="56" width="76" height="70" />
+                        <rect x="228" y="56" width="76" height="70" />
+                    </g>
+                    <g fill="#2b2b2b">
+                        <rect x="62" y="62" width="64" height="38" />
+                        <rect x="148" y="62" width="64" height="38" />
+                        <rect x="234" y="62" width="64" height="38" />
+                    </g>
+                    <g stroke="#a8a8a8" stroke-width="2">
+                        <line x1="62" y1="110" x2="110" y2="110" />
+                        <line x1="148" y1="110" x2="196" y2="110" />
+                        <line x1="234" y1="110" x2="282" y2="110" />
+                    </g>
+                    <rect x="56" y="140" width="248" height="68" fill="none" stroke="#E24A4A" stroke-width="1.5" />
+                    <text x="68" y="158" font-size="10" font-weight="700" fill="#f1f1f1">Customer feedback</text>
+                    <g fill="#E24A4A">
+                        <circle cx="72" cy="180" r="4" />
+                        <circle cx="86" cy="180" r="4" />
+                        <circle cx="100" cy="180" r="4" />
+                        <circle cx="114" cy="180" r="4" />
+                    </g>
+                    <circle cx="128" cy="180" r="4" fill="none" stroke="#E24A4A" />
+                    <rect x="248" y="170" width="44" height="20" fill="#A82424" />
+                    <text x="270" y="184" text-anchor="middle" font-size="9" fill="#fff">Send</text>
+                </svg>
+            </div>
+            <div>
+                <div class="project-head">
+                    <h2>Online Retail Website</h2>
+                </div>
+                <div class="project-tags">
+                    <span class="chip">Angular</span>
+                    <span class="chip">TypeScript</span>
+                    <span class="chip">CSS</span>
+                </div>
+                <p>Designed and deployed an online retail website with a customer feedback page using Angular,
+                    TypeScript, and CSS.</p>
+            </div>
+        </article>
+
+        <!-- Project 4: Covid-19 data visuals -->
+        <article id="covid-viz" class="project">
+            <div class="project-art">
+                <svg viewBox="0 0 360 240" role="img"
+                    aria-label="Line chart comparing Covid-19 infection and mortality rates over time">
+                    <g stroke="#2b2b2b" stroke-width="1">
+                        <line x1="50" y1="70" x2="330" y2="70" />
+                        <line x1="50" y1="110" x2="330" y2="110" />
+                        <line x1="50" y1="150" x2="330" y2="150" />
+                    </g>
+                    <g stroke="#a8a8a8" stroke-width="1.5" fill="none">
+                        <line x1="50" y1="40" x2="50" y2="190" />
+                        <line x1="50" y1="190" x2="330" y2="190" />
+                    </g>
+                    <polyline fill="none" stroke="#E24A4A" stroke-width="2.5"
+                        points="50,180 90,170 130,140 170,76 210,104 250,52 290,92 330,112" />
+                    <polyline fill="none" stroke="#f1f1f1" stroke-width="2"
+                        points="50,186 90,184 130,176 170,150 210,158 250,134 290,148 330,152" />
+                    <circle cx="250" cy="52" r="4" fill="#E24A4A" />
+                    <rect x="218" y="62" width="64" height="20" fill="#111" stroke="#E24A4A" />
+                    <text x="250" y="76" text-anchor="middle" font-size="9" fill="#f1f1f1">hover for detail</text>
+                    <g font-size="10">
+                        <rect x="56" y="206" width="10" height="3" fill="#E24A4A" />
+                        <text x="72" y="211" fill="#f1f1f1">Infection rate</text>
+                        <rect x="160" y="206" width="10" height="3" fill="#f1f1f1" />
+                        <text x="176" y="211" fill="#f1f1f1">Mortality rate</text>
+                        <text x="330" y="211" text-anchor="end" fill="#a8a8a8">Time</text>
+                    </g>
+                </svg>
+            </div>
+            <div>
+                <div class="project-head">
+                    <h2>Data and Analytics GPU Web Design</h2>
+                </div>
+                <div class="project-tags">
+                    <span class="chip">Python</span>
+                    <span class="chip">JavaScript</span>
+                    <span class="chip">Data visualization</span>
+                </div>
+                <p>Created interactive graphical interpretations of Covid-19 infection and mortality rates using
+                    Python and JavaScript.</p>
+            </div>
+        </article>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
